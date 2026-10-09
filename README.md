@@ -73,6 +73,7 @@ using CodeBrix.PolygonTools;
 using CodeBrix.PolygonTools.Enumerations;
 using CodeBrix.PolygonTools.Models;
 
+//subject is the List<IntPoint> square from the previous example
 var offset = new PolyClipOffset();
 offset.AddPath(subject, JoinType.jtMiter, EndType.etClosedPolygon);
 

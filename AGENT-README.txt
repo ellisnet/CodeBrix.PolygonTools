@@ -73,10 +73,12 @@ published under.
                  native library.
   License:       MIT AND BSL-1.0. The CodeBrix additions and the combined work
                  are MIT; the derived Clipper code remains under the Boost
-                 Software License 1.0. Both license texts ship inside the
-                 package (LICENSE and license-boost.txt), together with
-                 THIRD-PARTY-NOTICES.txt. `PackageRequireLicenseAcceptance` is
-                 true, so a restore will ask the user to accept.
+                 Software License 1.0. The package declares the license
+                 expression MIT AND BSL-1.0 and ships both license texts
+                 (LICENSE, which carries both notices, and license-boost.txt,
+                 the full Boost text) together with THIRD-PARTY-NOTICES.txt.
+                 `PackageRequireLicenseAcceptance` is true, so a restore will
+                 ask the user to accept.
   Platforms:     any platform .NET 10 runs on. There is no OS-specific code, no
                  P/Invoke, no `unsafe` block and no reflection.
 
@@ -453,10 +455,11 @@ different signatures.
   * `delta` is in the same integer units as the coordinates. Positive inflates
     a closed polygon, negative deflates it. For the `etOpen*` end types the
     magnitude is the half-width of the resulting ribbon.
-  * `AddPath` throws `PolyClipException` when an open end style is combined
-    with a closed path (and vice versa) or when a coordinate exceeds the
-    supported range - but see the pitfall below: its range checking is weaker
-    than `PolyClipBase.AddPath`'s.
+  * `AddPath` does not throw and returns nothing. It performs no
+    coordinate range check and no check that the end type suits the path - see
+    the pitfall below: its validation is weaker than `PolyClipBase.AddPath`'s.
+    An empty path is ignored, and an `etClosedPolygon` path with fewer than
+    three distinct vertices is silently dropped.
   * `Clear()` removes every added path and returns the instance to its initial
     state, keeping `MiterLimit` and `ArcTolerance`.
   * Offsetting assumes its input is already simple. Run self-intersecting
@@ -988,6 +991,10 @@ The test suite is the executable specification for everything above - roughly
       Both constructors and the four public fields.
   DoublePointTests.cs
       The default-argument constructor and both copy/convert constructors.
+  UpstreamInt128Tests.cs (with UpstreamInt128Reference.cs)
+      Seeded comparisons of the library's `System.Int128` slope arithmetic
+      against the removed upstream `Int128` helper, kept as a reference copy
+      in the test project only.
   PolygonFactory.cs
       Not a test - the shared geometry helper the suite builds its squares,
       rectangles, reversed squares and self-intersecting bow-ties with, plus

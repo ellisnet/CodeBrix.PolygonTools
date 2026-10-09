@@ -34,7 +34,7 @@ REPOSITORY LAYOUT
   README-INDEX.txt                    map of the README files
   README.md                           human-facing overview; SHIPS in the nupkg
   LICENSE                             MIT, for the CodeBrix additions and the
-                                      combined work
+                                      combined work; SHIPS in the nupkg
   license-boost.txt                   Boost Software License 1.0, for the
                                       derived code; SHIPS in the nupkg
   THIRD-PARTY-NOTICES.txt             provenance and the full modification
@@ -171,6 +171,7 @@ What ships inside the nupkg, from the csproj ItemGroup:
   README.md                 PackageReadmeFile
   AGENT-README.txt          consumer documentation for AI coding agents
   THIRD-PARTY-NOTICES.txt   provenance and modification record
+  LICENSE                   the MIT license (carrying the Boost notice too)
   license-boost.txt         the Boost Software License 1.0 text
 
 MAINTAINER-README.txt, EXTRAS-README.txt and README-INDEX.txt are repository

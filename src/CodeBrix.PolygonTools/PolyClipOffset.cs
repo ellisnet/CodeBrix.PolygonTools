@@ -124,10 +124,12 @@ public class PolyClipOffset
   /// <param name="joinType">The style used where two offset segments meet.</param>
   /// <param name="endType">The style used at the ends of the path, which also determines
   /// whether the path is treated as closed or open.</param>
-  /// <exception cref="PolyClipException">
-  /// An open end style was combined with a closed path, or a coordinate exceeded the
-  /// supported range.
-  /// </exception>
+  /// <remarks>
+  /// This method does not validate the path and never throws <see cref="PolyClipException"/>:
+  /// an empty path is ignored, a closed polygon with fewer than three distinct points is
+  /// dropped, and coordinates are not range-checked here. A coordinate outside the supported
+  /// range is reported later, by <c>Execute</c>.
+  /// </remarks>
   public void AddPath(Path path, JoinType joinType, EndType endType)
   {
     var highI = path.Count - 1;
@@ -416,6 +418,9 @@ public class PolyClipOffset
   /// The distance by which to offset. A positive value inflates a closed polygon and a
   /// negative value deflates it.
   /// </param>
+  /// <exception cref="PolyClipException">
+  /// A coordinate of an added path, or of the offset result, lies outside the supported range.
+  /// </exception>
   public void Execute(ref Paths solution, double delta)
   {
     solution.Clear();
@@ -457,6 +462,9 @@ public class PolyClipOffset
   /// The distance by which to offset. A positive value inflates a closed polygon and a
   /// negative value deflates it.
   /// </param>
+  /// <exception cref="PolyClipException">
+  /// A coordinate of an added path, or of the offset result, lies outside the supported range.
+  /// </exception>
   public void Execute(ref PolyTree solution, double delta)
   {
     solution.Clear();
